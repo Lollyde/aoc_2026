@@ -26,22 +26,18 @@ fn process (mut input: Vec<u64>) -> Vec<ID> {
         }
     }
     result.push(ID{id: *current, count: count});
-    //dbg!(&result);
     result.sort_by(|left, right| left.count.cmp(&right.count));
     result
 }
 
 pub fn part_one(input: &str) -> Option<u64> {
     let result = process(parse(input).unwrap());
-    dbg!(&result);
     let mut result: Vec<ID> = result.into_iter().rev().take(3).collect();
-    dbg!(&result);
     Some(result.iter().fold(1u64, |e, n| e * n.id))
 }
 
 pub fn part_two(input: &str) -> Option<u64> {
     let result = process(parse(input).unwrap());
-
     Some(result.iter().take(3).fold(1u64, |e, n| e * n.id))
 }
 
