@@ -10,11 +10,10 @@ fn parse(input: &str) -> Option<Vec<u64>> {
     input.split('\n').rev().skip(1).map(|e| e.parse().ok()).collect()
 }
 
-pub fn part_one(input: &str) -> Option<u64> {
-    let mut nums = parse(input).unwrap();
-    nums.sort();
+fn process (mut input: Vec<u64>) -> Vec<ID> {
+    input.sort();
     let mut result: Vec<ID> = Vec::new();
-    let mut data = nums.iter();
+    let mut data = input.iter();
     let mut current = data.next().unwrap();
     let mut count = 1;
     for next in data {
@@ -27,11 +26,17 @@ pub fn part_one(input: &str) -> Option<u64> {
         }
     }
     result.sort_by(|left, right| left.count.cmp(&right.count));
+    result
+}
+
+pub fn part_one(input: &str) -> Option<u64> {
+    let result = process(parse(input).unwrap());
     Some(result.iter().rev().take(3).fold(1u64, |e, n| e * n.id))
 }
 
 pub fn part_two(input: &str) -> Option<u64> {
-    None
+    let result = process(parse(input).unwrap());
+    Some(result.iter().take(3).fold(1u64, |e, n| e * n.id))
 }
 
 #[cfg(test)]
@@ -47,6 +52,6 @@ mod tests {
     #[test]
     fn test_part_two() {
         let result = part_two(&advent_of_code::template::read_file("examples", DAY));
-        assert_eq!(result, None);
+        assert_eq!(result, Some(193050));
     }
 }
